@@ -35,7 +35,7 @@ class Settings:
 
     # --- LLM ---------------------------------------------------------------
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
     llm_temperature: float = float(os.getenv("LLM_TEMPERATURE", "0.0"))
     llm_timeout_s: float = float(os.getenv("LLM_TIMEOUT_S", "60"))
     llm_max_retries: int = int(os.getenv("LLM_MAX_RETRIES", "3"))

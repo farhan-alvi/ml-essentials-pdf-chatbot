@@ -280,7 +280,7 @@ class BookExtractor:
         try:
             doc = pymupdf.open(pdf_path)
         except Exception as exc:  # corrupt or not a PDF at all
-            raise PDFReadError(f"Cannot open '{pdf_path.name}' as a PDF: {exc}") from exc
+            raise PDFReadError(f"'{pdf_path.name}' is damaged or is not a PDF file") from exc
         if doc.needs_pass:
             raise PDFReadError(f"'{pdf_path.name}' is password protected")
         if doc.page_count == 0:

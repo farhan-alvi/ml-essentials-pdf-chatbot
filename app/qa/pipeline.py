@@ -169,5 +169,6 @@ class QAPipeline:
     def _clean(text: str) -> str:
         text = CITE_GROUP_RE.sub("", text)
         text = re.sub(r"[ \t]+([.,;:!?])", r"\1", text)
+        text = re.sub(r"[,;]+([.!?])", r"\1", text)  # "zero, [S1]." -> "zero."
         text = re.sub(r"[ \t]{2,}", " ", text)
         return text.strip()
