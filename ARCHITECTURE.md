@@ -63,7 +63,9 @@ POST /ask {"question": "..."}
 ```
 
 Errors: unreadable/missing PDF → the API still starts and `/ask` returns 503 with the reason;
-Gemini failure (no key, quota, timeout) → 502 after up to 3 retries with back-off;
+Gemini daily free quota used up → automatic switch to the next model in GEMINI_FALLBACK_MODELS;
+per-minute limit → wait and retry; every model failing → 502 with a plain reason;
+greetings ("hello") → short help text, no LLM call, no sources;
 bad upload to `/ingest` → 400, and the old index is kept (new index built in a temp folder).
 
 ## Code map
@@ -79,5 +81,5 @@ bad upload to `/ingest` → 400, and the old index is kept (new index built in a
 | `app/qa/prompts.py`, `app/qa/pipeline.py` | prompt, tool loop, sources, "I don't know" |
 | `app/api/main.py`, `app/api/schemas.py` | FastAPI endpoints and error handling |
 | `app/web/index.html` | chat page (shows the matching table / figure) |
-| `eval/` | 33 graded questions and the evaluation runner |
-| `tests/` | 47 pytest tests (no API key needed) |
+| `eval/` | 34 graded questions and the evaluation runner |
+| `tests/` | 56 pytest tests (no API key needed) |

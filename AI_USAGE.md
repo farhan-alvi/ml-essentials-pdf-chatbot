@@ -60,7 +60,13 @@ _[If you rejected or changed other suggestions, add them here.]_
    Both were found by printing what was extracted for the four numbered equations: the
    sigmoid still came out as `sigmoid(z) = 1 1 + e−z`. Now it is
    `sigmoid(z) = (1) / (1 + e^(−z))`, and a test checks it.
-4. **A wrong expectation in a test.** The AI assumed the book has 9 worked examples. The
+4. **It used up the free daily quota and did not handle it.** The first full evaluation run
+   sent about 50 requests, but a free key allows only 20 per day for `gemini-3.5-flash`.
+   The client's retry logic treated "daily quota used up" like a short rate limit and kept
+   retrying the same model. I saw this as a long `429 RESOURCE_EXHAUSTED` error in the web
+   page and reported it. The fix: the client now reads which quota was hit and switches to
+   fallback models (`gemini-3.5-flash-lite`, ...), and the error message is now readable.
+5. **A wrong expectation in a test.** The AI assumed the book has 9 worked examples. The
    test failed, and a recount showed there are 10. The test was wrong, not the code.
 
 ## What I learned from using it this way

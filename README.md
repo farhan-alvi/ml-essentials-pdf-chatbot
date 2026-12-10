@@ -15,7 +15,7 @@ four questions. This one answers all four correctly:
 | Maths | House-price model: 70 m², 5 years old. Price? | $179,500 = 40 + 2.1 × 70 − 1.5 × 5 (computed in Python) | 3.2, p.16 |
 | Making things up | Does ridge regression set weights to exactly zero? | No, only lasso does | 3.5 p.17 + Table 3.5.1, p.18 |
 
-Results on all 33 test questions are in [TEST_REPORT.md](TEST_REPORT.md). How it works is in
+Results on all 34 test questions (34/34 on the final run) are in [TEST_REPORT.md](TEST_REPORT.md). How it works is in
 [ARCHITECTURE.md](ARCHITECTURE.md). How AI was used is in [AI_USAGE.md](AI_USAGE.md).
 
 ---
@@ -73,8 +73,8 @@ answer, the answer starts with "I don't know" and `sources` is `[]`.
 
 ### Tests and evaluation
 ```powershell
-python -m pytest              # 47 tests, no API key needed (the LLM is faked)
-python -m eval.run_eval       # 33 graded questions with real Gemini calls -> eval/results.md
+python -m pytest              # 56 tests, no API key needed (the LLM is faked)
+python -m eval.run_eval       # 34 graded questions with real Gemini calls -> eval/results.md
 python -m app.ingest.extract  # writes data/processed/extraction_report.md (everything extracted, for checking by eye)
 ```
 
@@ -93,7 +93,7 @@ docker compose up --build     # reads your key from .env, serves on http://local
 | Embeddings | **BAAI/bge-small-en-v1.5** (sentence-transformers, local) | Free, runs offline on a CPU and does well on retrieval benchmarks for its size. No API quota is spent on embeddings |
 | Vector store | **FAISS** `IndexFlatIP` | 219 chunks is tiny, so exact search takes under 1 ms and needs no tuning |
 | Keyword search | **BM25** (`rank-bm25`) | Catches exact words that embeddings blur: "lasso", "0.45", "Table A.1.1" |
-| LLM | **Gemini `gemini-3.5-flash`** (free tier), temperature 0 | Free, fast, supports function calling. Changeable with `GEMINI_MODEL` |
+| LLM | **Gemini `gemini-3.5-flash`** (free tier), temperature 0, with automatic fallback to `gemini-3.5-flash-lite` and others | Free, fast, supports function calling. Changeable with `GEMINI_MODEL` / `GEMINI_FALLBACK_MODELS` |
 | Figure descriptions | Saved in `data/figure_descriptions.json`, written with a vision model (Claude) and checked by hand | The tool runs without any vision model. `scripts/describe_figures.py` regenerates them with Gemini vision |
 | API | **FastAPI** + pydantic | Input validation, automatic docs |
 
@@ -185,7 +185,10 @@ Two layers:
 |---|---|
 | Empty or whitespace question, missing field, not a string, over 1000 characters, invalid JSON | `422` with a readable message |
 | Missing, damaged, password-protected or text-less PDF | The API still starts, `/health` explains, `/ask` returns `503` |
-| Gemini error (no key, quota, timeout, blocked answer) | 3 retries with back-off for rate limits / 5xx, then `502` with the reason |
+| Gemini daily free quota used up, or model unavailable | Switches automatically to the next model in `GEMINI_FALLBACK_MODELS` |
+| Gemini per-minute limit or 5xx | Waits the delay Gemini asks for and retries (3 times) |
+| Gemini fails on every model (no key, all quotas used, timeout, blocked answer) | `502` with a plain-English reason |
+| A greeting ("hello", "thanks") | A short explanation of what the bot does, no LLM call, empty `sources` |
 | A calculator gets bad arguments | The error goes back to the LLM, which corrects the call |
 | `/ingest` with a bad file | `400`; the new index is built in a temp folder, so the old index survives |
 
@@ -208,13 +211,17 @@ tracking** for each answer, and there is **Docker** support.
   boxes, captions). Another PDF with a different layout, two columns or scanned pages would
   need adjustments. Scanned PDFs are rejected with a clear message (no OCR).
 * **The relevance gate is a fixed threshold (0.50).** A badly worded but valid question could
-  be refused. On the 33 test questions no valid question fell below 0.55.
+  be refused. On the 34 test questions no valid question fell below 0.55.
 * **Questions the book only touches on** (e.g. "who invented the transformer?") rely on the
   LLM obeying the prompt. Gemini did in all test cases, but it is not guaranteed.
 * **Multi-step reasoning across many sections** (e.g. comparing four algorithms on three
   tables) works only if all the needed chunks are in the top 8.
-* **Free-tier limits.** Gemini's free tier has per-minute limits. Under load, answers can
-  slow down because of retries, or fail with a `502`.
+* **Free-tier limits.** A free Gemini key allows only about **20 requests per day for
+  `gemini-3.5-flash`** (a calculation question uses 2). After that the app switches to
+  `gemini-3.5-flash-lite`, which is weaker: it needed extra prompt reminders to name the
+  correct alternative in false-premise answers (see TEST_REPORT.md). The per-minute limits
+  can also make one answer take 15-20 s. When every model's quota is used up, `/ask`
+  returns `502` with a message saying so, until the quota resets (midnight Pacific time).
 * `/ingest` with a different PDF replaces the knowledge base until the next restart. At
   startup the configured book is always used.
 
