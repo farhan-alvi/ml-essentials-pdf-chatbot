@@ -1,0 +1,9 @@
+.venv
+.env
+.git
+data/index
+data/processed
+__pycache__
+*.pyc
+NidusLab_AI_Software_Engineer_Intern_Task.pdf
+/Machine_Learning_Essentials.pdf
