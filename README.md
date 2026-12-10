@@ -421,6 +421,4 @@ ml-essentials-pdf-chatbot/
 
 Built with **Python** · **FastAPI** · **PyMuPDF** · **FAISS** · **Google Gemini**
 
-<sub>Submission for the NidusLab AI Software Engineer Intern assessment</sub>
-
 </div>
