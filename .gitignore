@@ -1,0 +1,24 @@
+# secrets
+.env
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# generated at build time (rebuilt by: python -m app.ingest.build_index)
+data/index/
+data/processed/
+data/uploads/
+
+# task brief from the company (not part of the project)
+NidusLab_AI_Software_Engineer_Intern_Task.pdf
+/Machine_Learning_Essentials.pdf
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
