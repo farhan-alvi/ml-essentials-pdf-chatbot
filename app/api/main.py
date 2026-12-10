@@ -56,7 +56,8 @@ state = State()
 def make_llm():
     try:
         return GeminiClient(settings.gemini_api_key, settings.gemini_model, settings.llm_temperature,
-                            settings.llm_timeout_s, settings.llm_max_retries), None
+                            settings.llm_timeout_s, settings.llm_max_retries,
+                            fallback_models=settings.gemini_fallback_models), None
     except LLMError as exc:
         log.error("LLM not available: %s", exc)
         return None, str(exc)
@@ -153,7 +154,7 @@ def ask_detailed(req: AskRequest) -> AskDetailedResponse:
     return AskDetailedResponse(
         answer=result.answer, sources=[s.__dict__ for s in result.sources], found=result.found,
         retrieved=d.get("retrieved", []), tool_calls=d.get("tool_calls", []), timing_s=d.get("timing_s", {}),
-        tokens=d.get("tokens", {}), model=settings.gemini_model,
+        tokens=d.get("tokens", {}), model=d.get("model", ""),
     )
 
 
@@ -204,6 +205,7 @@ def health():
         "index_error": state.index_error,
         "llm_configured": bool(p and p.llm),
         "llm_model": settings.gemini_model,
+        "llm_fallback_models": list(settings.gemini_fallback_models),
         "llm_error": state.llm_error,
         "embedding_model": settings.embedding_model,
     }

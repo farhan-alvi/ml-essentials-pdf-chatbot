@@ -58,7 +58,8 @@ def main() -> None:
         questions = [q for q in questions if q["id"] in args.only]
 
     llm = GeminiClient(settings.gemini_api_key, settings.gemini_model, settings.llm_temperature,
-                       settings.llm_timeout_s, settings.llm_max_retries)
+                       settings.llm_timeout_s, settings.llm_max_retries,
+                            fallback_models=settings.gemini_fallback_models)
     pipeline = QAPipeline(load_or_build(Embedder(settings.embedding_model)), llm, top_k=settings.top_k)
 
     results = []
@@ -71,7 +72,7 @@ def main() -> None:
             ok, why = grade(q, r.answer, sources)
             row = {**q, "answer": r.answer, "sources": sources, "correct": ok, "reason": why,
                    "tools": [t["tool"] for t in r.debug.get("tool_calls", [])],
-                   "seconds": r.debug.get("timing_s", {}).get("total"), "tokens": r.debug.get("tokens"),
+                   "seconds": r.debug.get("timing_s", {}).get("total"), "tokens": r.debug.get("tokens"), "model": r.debug.get("model", ""),
                    "retrieved": [(h["tag"], h["label"] or h["section"], h["page"], h["similarity"])
                                  for h in r.debug.get("retrieved", [])]}
         except LLMError as exc:

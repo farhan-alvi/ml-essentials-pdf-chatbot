@@ -9,6 +9,7 @@ fake. Swapping to another provider means writing one more small class.
 from __future__ import annotations
 
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -32,7 +33,8 @@ class LLMTurn:
     tool_calls: list[ToolCall] = field(default_factory=list)
     input_tokens: int = 0
     output_tokens: int = 0
-    raw_content: Any = None  # provider message, re-sent with tool results
+    raw_content: Any = None
+    model: str = ""  # provider message, re-sent with tool results
 
 
 class LLMClient(Protocol):
@@ -47,20 +49,28 @@ class LLMClient(Protocol):
 
 class GeminiClient:
     """Google Gemini through the official google-genai SDK, with manual function calling
-    (we execute the tools ourselves so every calculation is logged and shown)."""
+    (we execute the tools ourselves so every calculation is logged and shown).
 
-    RETRYABLE = ("429", "500", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "DEADLINE", "timed out")
+    Free-tier keys have small limits (e.g. 20 requests per day per model), so the client
+    keeps a list of models: the main one first, then fallbacks. When a model's DAILY quota
+    is used up, or the model is unavailable, it switches to the next one at once and
+    remembers to skip the exhausted model until its quota resets. A per-minute limit is
+    handled by waiting the delay Gemini asks for and trying again.
+    """
 
-    def __init__(self, api_key: str, model: str, temperature: float = 0.0, timeout_s: float = 60, max_retries: int = 3):
+    def __init__(self, api_key: str, model: str, temperature: float = 0.0, timeout_s: float = 60,
+                 max_retries: int = 3, fallback_models: list[str] | tuple[str, ...] = ()):
         if not api_key or api_key.startswith("your-"):
             raise LLMError("GEMINI_API_KEY is not set. Copy .env.example to .env and add your key.")
         from google import genai
         from google.genai import types
 
         self._types = types
-        self.model = model
+        self.models = list(dict.fromkeys([model, *[m for m in fallback_models if m]]))
+        self.model = model  # the model that answered last
         self.temperature = temperature
         self.max_retries = max_retries
+        self._blocked_until: dict[str, float] = {}
         self._client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=int(timeout_s * 1000)))
 
     # -- message builders ---------------------------------------------------------
@@ -72,6 +82,22 @@ class GeminiClient:
                  for call, result in results]
         return self._types.Content(role="user", parts=parts)
 
+    # -- error classification -----------------------------------------------------
+    @staticmethod
+    def _classify(message: str) -> str:
+        if "429" in message or "RESOURCE_EXHAUSTED" in message:
+            return "daily_quota" if "PerDay" in message else "rate_limit"
+        if "404" in message or "NOT_FOUND" in message:
+            return "model_missing"
+        if any(c in message for c in ("500", "503", "UNAVAILABLE", "INTERNAL", "DEADLINE", "timed out", "Timeout")):
+            return "temporary"
+        return "fatal"
+
+    @staticmethod
+    def _retry_delay(message: str, default: float) -> float:
+        match = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+(?:\.\d+)?)s", message)
+        return float(match.group(1)) if match else default
+
     # -- generation ---------------------------------------------------------------
     def generate(self, system: str, messages: list[Any], tools: list[dict]) -> LLMTurn:
         t = self._types
@@ -81,23 +107,44 @@ class GeminiClient:
             tools=[t.Tool(function_declarations=[t.FunctionDeclaration(**tool) for tool in tools])] if tools else None,
             automatic_function_calling=t.AutomaticFunctionCallingConfig(disable=True),
         )
-        last_exc: Exception | None = None
-        for attempt in range(self.max_retries + 1):
-            try:
-                response = self._client.models.generate_content(model=self.model, contents=messages, config=config)
-                return self._parse(response)
-            except LLMError:
-                raise
-            except Exception as exc:  # SDK raises several error classes; classify by message
-                last_exc = exc
-                message = str(exc)
-                if attempt < self.max_retries and any(code in message for code in self.RETRYABLE):
-                    wait = min(2 ** attempt * 2, 20)
-                    log.warning("Gemini call failed (%s), retrying in %ss", message[:120], wait)
+        problems: list[str] = []
+        now = time.time()
+        candidates = [m for m in self.models if self._blocked_until.get(m, 0) <= now]
+        if not candidates:  # everything is marked exhausted: try them all again anyway
+            candidates = list(self.models)
+        for model in candidates:
+            for attempt in range(self.max_retries + 1):
+                try:
+                    response = self._client.models.generate_content(model=model, contents=messages, config=config)
+                    turn = self._parse(response)
+                    turn.model = model
+                    self.model = model
+                    return turn
+                except LLMError:
+                    raise
+                except Exception as exc:  # SDK raises several error classes; classify by message
+                    message = str(exc)
+                    kind = self._classify(message)
+                    if kind == "daily_quota":
+                        delay = self._retry_delay(message, 3600)
+                        self._blocked_until[model] = time.time() + delay
+                        problems.append(f"{model}: daily free-tier limit used up (resets in about {delay / 3600:.0f} h)")
+                        log.warning("%s daily quota used up, switching model", model)
+                        break
+                    if kind == "model_missing":
+                        self._blocked_until[model] = time.time() + 24 * 3600
+                        problems.append(f"{model}: not available for this API key")
+                        break
+                    if kind == "fatal":
+                        raise LLMError(f"Gemini request failed ({model}): {message[:300]}") from exc
+                    if attempt >= self.max_retries:
+                        problems.append(f"{model}: {'rate limited' if kind == 'rate_limit' else 'temporarily unavailable'}")
+                        break
+                    wait = min(self._retry_delay(message, 2 ** attempt * 2), 30)
+                    log.warning("%s call failed (%s), retrying in %.0fs", model, kind, wait)
                     time.sleep(wait)
-                    continue
-                break
-        raise LLMError(f"Gemini request failed: {str(last_exc)[:300]}")
+        raise LLMError("All Gemini models failed. " + "; ".join(problems) +
+                       ". Wait and try again later, or put a different key / GEMINI_MODEL in .env.")
 
     def _parse(self, response: Any) -> LLMTurn:
         usage = getattr(response, "usage_metadata", None)

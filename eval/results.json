@@ -1,0 +1,105 @@
+{
+ "model": "gemini-3.5-flash",
+ "embedding_model": "BAAI/bge-small-en-v1.5",
+ "run_at": "2026-12-10 20:03",
+ "results": [
+  {
+   "id": "C4",
+   "category": "calculation",
+   "question": "The fraud model's threshold is lowered and it now flags 300 transactions, 95 of them fraudulent. What are its precision and recall?",
+   "expected": "Precision = 95/300 = 31.7%; recall = 95/100 = 95% (there are 100 frauds).",
+   "must": [
+    [
+     "31.7",
+     "32%",
+     "0.317"
+    ],
+    [
+     "95%",
+     "0.95"
+    ]
+   ],
+   "pages": [
+    26,
+    28
+   ],
+   "answer": "Precision is 31.7% and recall is 95.0%.\n\nWorking (calculated in Python with the book's formula):\nPrecision calculation for Exercise 5.1: 95 / 300: 95 / 300 = 0.3167\n\nRecall calculation for Exercise 5.1 using total actual frauds (100) from worked example S2: 95 / 100 = 0.95",
+   "sources": [
+    {
+     "section": "Exercises (Chapter 5)",
+     "page": 28,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 26,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "evaluate_expression",
+    "evaluate_expression"
+   ],
+   "seconds": 61.041,
+   "tokens": {
+    "input": 9142,
+    "output": 118
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Exercises (Chapter 5)",
+     28,
+     0.825
+    ],
+    [
+     "S2",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.771
+    ],
+    [
+     "S3",
+     "9.3 Dimensionality Reduction",
+     46,
+     0.605
+    ],
+    [
+     "S4",
+     "Table 5.3.2",
+     26,
+     0.586
+    ],
+    [
+     "S5",
+     "Exercises (Chapter 4)",
+     23,
+     0.622
+    ],
+    [
+     "S6",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.615
+    ],
+    [
+     "S7",
+     "2.2 Probability and Uncertainty",
+     11,
+     0.577
+    ],
+    [
+     "S8",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.571
+    ]
+   ]
+  }
+ ]
+}

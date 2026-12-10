@@ -391,7 +391,11 @@ def run_tool(name: str, args: dict) -> dict:
     if tool is None:
         return {"error": f"unknown tool '{name}'"}
     try:
-        return tool.func(**(args or {}))
+        out = tool.func(**(args or {}))
+        if isinstance(out, dict) and out.get("working"):
+            # the last line holds the rounded result; the LLM is told to quote it as is
+            out["final_line"] = out["working"].strip().splitlines()[-1]
+        return out
     except CalcError as exc:
         return {"error": str(exc)}
     except TypeError as exc:  # wrong / missing argument names

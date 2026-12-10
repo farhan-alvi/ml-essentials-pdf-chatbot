@@ -114,6 +114,8 @@ class QAPipeline:
         turn = self.llm.generate(SYSTEM_PROMPT, messages, tool_declarations() if with_tools else [])
         debug["tokens"]["input"] += turn.input_tokens
         debug["tokens"]["output"] += turn.output_tokens
+        if getattr(turn, "model", ""):
+            debug["model"] = turn.model
         return turn
 
     @staticmethod
@@ -124,7 +126,17 @@ class QAPipeline:
                 "image": c.image, "rows": c.rows}
 
     def _finish(self, text: str, hits: list[Hit], tool_runs: list[tuple[str, dict, dict]], debug: dict) -> AnswerResult:
-        successful = [(n, a, o) for n, a, o in tool_runs if "error" not in o]
+        successful = []
+        for name, args, output in tool_runs:
+            if "error" in output:
+                continue
+            # a weak model sometimes "calculates" a bare number (e.g. "0") for a look-up
+            # question: that is not a calculation, so it is not shown as working
+            if name == "evaluate_expression" and not re.search(r"\d\s*[-+*/×÷^]\s*[\d(]|[a-z]\(", str(args.get("expression", ""))):
+                continue
+            if any(o.get("working") == output.get("working") for _, _, o in successful):
+                continue
+            successful.append((name, args, output))
         if not text.strip():
             if not successful:
                 raise LLMError("The LLM returned an empty answer.")
@@ -162,6 +174,8 @@ class QAPipeline:
         answer = self._clean(text)
         if successful:
             workings = "\n\n".join(o["working"] for _, _, o in successful)
+            # the LLM writes the labels of free-form calculations; hide its internal [S#] tags
+            workings = re.sub(r"\s*\(?\[?\bS\d+\]?\)?(?=[\s:,.)]|$)", "", workings)
             answer += "\n\nWorking (calculated in Python with the book's formula):\n" + workings
         return AnswerResult(answer, unique, True, debug)
 

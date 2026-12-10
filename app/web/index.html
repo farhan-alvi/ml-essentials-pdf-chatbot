@@ -149,7 +149,7 @@ function render(data, el) {
     + (chips ? `<div class="chips">${chips}</div>` : "")
     + (evidence ? `<div class="evidence">${evidence}</div>` : "")
     + tools + retrieved
-    + `<div class="meta">${t.total ?? "?"} s total (search ${t.search ?? "?"} s${t.llm ? `, LLM ${t.llm} s` : ""}) · tokens in ${tok.input ?? 0} / out ${tok.output ?? 0}</div>`;
+    + `<div class="meta">${t.total ?? "?"} s total (search ${t.search ?? "?"} s${t.llm ? `, LLM ${t.llm} s` : ""}) · tokens in ${tok.input ?? 0} / out ${tok.output ?? 0}${data.model ? " · " + esc(data.model) : ""}</div>`;
 }
 
 async function ask() {
