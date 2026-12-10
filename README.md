@@ -41,8 +41,6 @@ numbered formulas). Every answer:
 - 🚫 **says "I don't know"** when the book has no answer, and **corrects false premises**
   instead of agreeing with them.
 
-It was built for the **NidusLab AI Software Engineer Intern assessment**. A previous chatbot
-("Mr. X's") failed four questions. This one answers all four correctly:
 
 | Challenge | Question | Answer | Source returned |
 |---|---|---|---|
@@ -420,5 +418,7 @@ ml-essentials-pdf-chatbot/
 <div align="center">
 
 Built with **Python** · **FastAPI** · **PyMuPDF** · **FAISS** · **Google Gemini**
+
+<sub>Developed by Sk. Farhan Alvi</sub>
 
 </div>
