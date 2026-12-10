@@ -126,7 +126,7 @@ function renderTable(rows, caption) {
 }
 
 function render(data, el) {
-  const cls = data.found ? "a" : "a idk";
+  const cls = /^\W*i (do not|don.t) know/i.test(data.answer) ? "a idk" : "a";
   const chips = data.sources.map(s => `<span class="chip">${esc(s.label || s.type)} · ${esc(s.section)} · p.${s.page}</span>`).join("");
   // show the actual table / figure that was used, next to the answer
   const used = new Set(data.sources.filter(s => s.label).map(s => s.label));

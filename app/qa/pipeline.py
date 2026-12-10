@@ -26,13 +26,55 @@ MAX_TOOL_ROUNDS = 4
 # question. Real questions about the book score 0.6-0.85, off-topic ones 0.40-0.48.
 RELEVANCE_MIN = 0.50
 
-# greetings / thanks / small talk: answered politely without searching or citing pages
-SMALL_TALK_RE = re.compile(
-    r"^\W*(hi|hello|hey|hiya|good (morning|afternoon|evening)|thanks?( you)?|thank you( very much)?|"
-    r"ok(ay)?|bye|goodbye|how are you|who are you|what can you do|help)\W*$", re.IGNORECASE)
-SMALL_TALK_ANSWER = ("Hello! I answer questions about the book \"Machine Learning Essentials\" only, "
-                     "using its text, tables, figures and formulas. Try: \"Which algorithms are slow "
-                     "to scale to big data?\"")
+# greetings / thanks / small talk: answered politely without searching or citing pages.
+# A message counts as small talk only if EVERY word is a small-talk word, so a real
+# question such as "thanks, and what is lasso?" still goes to the book.
+SMALL_TALK_WORDS = set("""
+hi hello hey hiya yo hola salam assalamualaikum greetings good morning afternoon evening night day
+thanks thank thx ty thankyou you so very much a lot many again really
+ok okay okey k kk alright fine cool nice great awesome perfect got it understood sure yes yeah
+bye goodbye see later cya take care
+how are doing who what can do help is this the bot your name
+bro sir dear brother friend please and for all that's thats
+""".split())
+BOOK = "the book \"Machine Learning Essentials\""
+SMALL_TALK_REPLIES = {
+    "thanks": f"You're welcome! Feel free to ask me anything else about {BOOK}.",
+    "bye": f"Goodbye! Come back any time you have a question about {BOOK}.",
+    "how_are_you": f"I'm doing well, thanks for asking! What would you like to know about {BOOK}?",
+    "about": (f"I'm a chatbot that answers questions about {BOOK} only. I can read its text, "
+              "tables, figures and formulas, do calculations with the book's formulas, and I show "
+              "the section and page for every answer. Try: \"Which algorithms are slow to scale "
+              "to big data?\""),
+    "ok": f"Great! Ask me another question about {BOOK} whenever you're ready.",
+    "hello": (f"Hello! I answer questions about {BOOK} only, using its text, tables, figures and "
+              "formulas. Try: \"Which algorithms are slow to scale to big data?\""),
+}
+
+
+def small_talk_reply(message: str) -> str | None:
+    """A fitting reply if the message is only a greeting / thanks / goodbye / 'ok', else None."""
+    words = re.findall(r"[a-z']+", message.lower())
+    if not words or len(words) > 8 or re.search(r"\d", message):
+        return None
+    if not all(w in SMALL_TALK_WORDS for w in words):
+        return None
+    text = " ".join(words)
+    if re.search(r"\b(thanks?|thx|ty|thankyou)\b", text):
+        return SMALL_TALK_REPLIES["thanks"]
+    if re.search(r"\b(bye|goodbye|cya|see you|take care)\b", text):
+        return SMALL_TALK_REPLIES["bye"]
+    if "how are" in text:
+        return SMALL_TALK_REPLIES["how_are_you"]
+    if re.search(r"\b(who|what|help|name)\b", text):
+        return SMALL_TALK_REPLIES["about"]
+    if re.search(r"\b(hi|hello|hey|hiya|yo|hola|salam|assalamualaikum|greetings|morning|afternoon|evening)\b", text):
+        return SMALL_TALK_REPLIES["hello"]
+    if re.search(r"\b(ok|okay|okey|k|kk|alright|fine|cool|nice|great|awesome|perfect|got|understood|sure|yes|yeah)\b", text):
+        return SMALL_TALK_REPLIES["ok"]
+    return None
+
+
 IDK_RE = re.compile(r"^\W*(i\s+(?:do\s+not|don['’]t)\s+know)", re.IGNORECASE)
 CITE_GROUP_RE = re.compile(r"\[\s*(S\d+(?:\s*[,;]\s*S\d+)*)\s*\]")
 
@@ -71,8 +113,9 @@ class QAPipeline:
     def ask(self, question: str) -> AnswerResult:
         t0 = time.perf_counter()
         question = question.strip()
-        if SMALL_TALK_RE.match(question):
-            return AnswerResult(SMALL_TALK_ANSWER, [], False, {
+        reply = small_talk_reply(question)
+        if reply:
+            return AnswerResult(reply, [], False, {
                 "retrieved": [], "timing_s": {"search": 0.0, "total": round(time.perf_counter() - t0, 3)},
                 "tool_calls": [], "tokens": {"input": 0, "output": 0}, "gate": "small talk"})
         hits = self.index.search(question, self.top_k)

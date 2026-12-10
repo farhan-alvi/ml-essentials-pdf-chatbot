@@ -110,7 +110,23 @@ def test_ingest_rejects_non_pdf_and_broken_pdf(client, index):
     assert r.status_code == 400 and "empty" in r.json()["detail"]
 
 
-@pytest.mark.parametrize("greeting", ["Hello", "hi!", "Thank you", "what can you do?"])
-def test_small_talk_gets_friendly_reply_without_sources(index, greeting):
-    result = QAPipeline(index, FakeLLM([])).ask(greeting)  # the LLM is never called
-    assert "Machine Learning Essentials" in result.answer and result.sources == []
+@pytest.mark.parametrize("message, expected", [
+    ("Hello", "Hello!"),
+    ("good morning", "Hello!"),
+    ("Thank you", "You're welcome"),
+    ("okay thank you so much!", "You're welcome"),
+    ("ok", "Great!"),
+    ("bye", "Goodbye"),
+    ("how are you?", "doing well"),
+    ("what can you do?", "I'm a chatbot"),
+])
+def test_small_talk_gets_fitting_reply_without_sources(index, message, expected):
+    result = QAPipeline(index, FakeLLM([])).ask(message)  # the LLM is never called
+    assert expected in result.answer and result.sources == []
+
+
+@pytest.mark.parametrize("question", ["thanks, what is ridge regression?", "ok so what is k-means",
+                                      "What is the capital of France?", "help me with Table 3.5.1"])
+def test_real_questions_are_not_small_talk(question):
+    from app.qa.pipeline import small_talk_reply
+    assert small_talk_reply(question) is None
