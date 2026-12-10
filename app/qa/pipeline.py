@@ -1,0 +1,173 @@
+"""Step 4-7: from a question to an answer with sources.
+
+    question
+      -> hybrid search (FAISS + BM25) for the best chunks
+      -> relevance gate: nothing related in the book? answer "I don't know" (no LLM call)
+      -> LLM reads the chunks; may call calculator tools (Python does the maths)
+      -> answer text + the sources it cited (+ the formula used by a calculation)
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+import time
+from dataclasses import dataclass, field
+
+from app.calc.formulas import TOOLS, run_tool
+from app.llm.client import LLMClient, LLMError, LLMTurn
+from app.qa.prompts import IDK_ANSWER, SYSTEM_PROMPT, build_user_prompt, format_context_block
+from app.retrieval.index import LABEL_RE, Hit, SearchIndex
+
+log = logging.getLogger(__name__)
+
+MAX_TOOL_ROUNDS = 4
+# Cosine similarity (bge-small) below which no chunk is considered related to the
+# question. Real questions about the book score 0.6-0.85, off-topic ones 0.40-0.48.
+RELEVANCE_MIN = 0.50
+
+IDK_RE = re.compile(r"^\W*(i\s+(?:do\s+not|don['’]t)\s+know)", re.IGNORECASE)
+CITE_GROUP_RE = re.compile(r"\[\s*(S\d+(?:\s*[,;]\s*S\d+)*)\s*\]")
+
+
+@dataclass
+class Source:
+    section: str
+    page: int
+    type: str
+    label: str = ""
+
+    def key(self) -> tuple:
+        return (self.section, self.page, self.type, self.label)
+
+
+@dataclass
+class AnswerResult:
+    answer: str
+    sources: list[Source]
+    found: bool
+    debug: dict = field(default_factory=dict)
+
+
+def tool_declarations() -> list[dict]:
+    return [{"name": t.name, "description": t.description, "parameters": t.parameters} for t in TOOLS.values()]
+
+
+class QAPipeline:
+    def __init__(self, index: SearchIndex, llm: LLMClient | None, top_k: int = 8, relevance_min: float = RELEVANCE_MIN):
+        self.index = index
+        self.llm = llm
+        self.top_k = top_k
+        self.relevance_min = relevance_min
+
+    # -- public -------------------------------------------------------------------
+    def ask(self, question: str) -> AnswerResult:
+        t0 = time.perf_counter()
+        question = question.strip()
+        hits = self.index.search(question, self.top_k)
+        t_search = time.perf_counter() - t0
+        debug: dict = {
+            "retrieved": [self._hit_info(i, h) for i, h in enumerate(hits, 1)],
+            "timing_s": {"search": round(t_search, 3)},
+            "tool_calls": [],
+            "tokens": {"input": 0, "output": 0},
+        }
+
+        names_item = bool(LABEL_RE.search(question))
+        best = max((h.vector_score for h in hits), default=0.0)
+        if not hits or (best < self.relevance_min and not names_item):
+            debug["gate"] = f"best similarity {best:.2f} < {self.relevance_min}: nothing related in the book"
+            debug["timing_s"]["total"] = round(time.perf_counter() - t0, 3)
+            return AnswerResult(IDK_ANSWER, [], False, debug)
+
+        if self.llm is None:
+            raise LLMError("No LLM is configured (set GEMINI_API_KEY in .env).")
+
+        blocks = [format_context_block(f"S{i}", h.chunk.kind, h.chunk.section, h.chunk.page, h.chunk.label, h.chunk.text)
+                  for i, h in enumerate(hits, 1)]
+        messages = [self.llm.user_message(build_user_prompt(question, blocks))]
+        tool_runs: list[tuple[str, dict, dict]] = []
+
+        t1 = time.perf_counter()
+        turn = self._call(messages, debug, with_tools=True)
+        rounds = 0
+        while turn.tool_calls and rounds < MAX_TOOL_ROUNDS:
+            rounds += 1
+            results = []
+            for call in turn.tool_calls:
+                output = run_tool(call.name, call.args)
+                tool_runs.append((call.name, call.args, output))
+                debug["tool_calls"].append({"tool": call.name, "args": call.args, "output": output})
+                results.append((call, output))
+            messages.append(turn.raw_content)
+            messages.append(self.llm.tool_results_message(results))
+            turn = self._call(messages, debug, with_tools=rounds < MAX_TOOL_ROUNDS)
+        debug["timing_s"]["llm"] = round(time.perf_counter() - t1, 3)
+        debug["llm_rounds"] = rounds + 1
+
+        result = self._finish(turn.text, hits, tool_runs, debug)
+        debug["timing_s"]["total"] = round(time.perf_counter() - t0, 3)
+        return result
+
+    # -- internals ----------------------------------------------------------------
+    def _call(self, messages: list, debug: dict, with_tools: bool) -> LLMTurn:
+        turn = self.llm.generate(SYSTEM_PROMPT, messages, tool_declarations() if with_tools else [])
+        debug["tokens"]["input"] += turn.input_tokens
+        debug["tokens"]["output"] += turn.output_tokens
+        return turn
+
+    @staticmethod
+    def _hit_info(rank: int, h: Hit) -> dict:
+        c = h.chunk
+        return {"tag": f"S{rank}", "id": c.id, "type": c.kind, "section": c.section, "page": c.page,
+                "label": c.label, "similarity": round(h.vector_score, 3), "text": c.text,
+                "image": c.image, "rows": c.rows}
+
+    def _finish(self, text: str, hits: list[Hit], tool_runs: list[tuple[str, dict, dict]], debug: dict) -> AnswerResult:
+        successful = [(n, a, o) for n, a, o in tool_runs if "error" not in o]
+        if not text.strip():
+            if not successful:
+                raise LLMError("The LLM returned an empty answer.")
+            text = "Result of the calculation with the book's formula:"
+
+        if IDK_RE.match(text) and not successful:
+            return AnswerResult(self._clean(text) or IDK_ANSWER, [], False, debug)
+
+        # sources the LLM cited ([S1], [S2, S4] ...)
+        cited: list[int] = []
+        for group in CITE_GROUP_RE.findall(text):
+            for tag in re.findall(r"S(\d+)", group):
+                idx = int(tag) - 1
+                if 0 <= idx < len(hits) and idx not in cited:
+                    cited.append(idx)
+        sources: list[Source] = []
+        for idx in cited:
+            c = hits[idx].chunk
+            sources.append(Source(c.section, c.page, c.kind, c.label))
+        # the formula / model a calculation used
+        for _, _, output in successful:
+            src = output.get("source")
+            if src:
+                sources.append(Source(src["section"], src["page"], src["type"], src.get("label", "")))
+        if not sources and hits:  # answered but forgot to cite: fall back to the best chunk
+            c = hits[0].chunk
+            sources.append(Source(c.section, c.page, c.kind, c.label))
+            debug["note"] = "LLM gave no citation; top search result used as source"
+
+        unique: list[Source] = []
+        for s in sources:
+            if s.key() not in {u.key() for u in unique}:
+                unique.append(s)
+
+        answer = self._clean(text)
+        if successful:
+            workings = "\n\n".join(o["working"] for _, _, o in successful)
+            answer += "\n\nWorking (calculated in Python with the book's formula):\n" + workings
+        return AnswerResult(answer, unique, True, debug)
+
+    @staticmethod
+    def _clean(text: str) -> str:
+        text = CITE_GROUP_RE.sub("", text)
+        text = re.sub(r"[ \t]+([.,;:!?])", r"\1", text)
+        text = re.sub(r"[ \t]{2,}", " ", text)
+        return text.strip()
