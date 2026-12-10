@@ -3,6 +3,7 @@
     python -m eval.run_eval                 # all questions
     python -m eval.run_eval --only F1 C3    # some questions
     python -m eval.run_eval --pause 4       # seconds between questions (free-tier rate limits)
+    python -m eval.run_eval --regrade       # re-grade the saved answers (no API calls)
 
 Writes eval/results.json (everything) and eval/results.md (summary table).
 """
@@ -51,7 +52,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", nargs="*", help="question ids to run")
     parser.add_argument("--pause", type=float, default=3.0, help="seconds to wait between questions")
+    parser.add_argument("--regrade", action="store_true", help="re-grade eval/results.json without calling the LLM")
     args = parser.parse_args()
+
+    if args.regrade:
+        out = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+        spec = {q["id"]: q for q in json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["questions"]}
+        for row in out["results"]:
+            if row["reason"] != "LLM error":
+                row.update(spec[row["id"]])
+                row["correct"], row["reason"] = grade(spec[row["id"]], row["answer"], row["sources"])
+        (HERE / "results.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_markdown(out)
+        return
 
     questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))["questions"]
     if args.only:
@@ -80,7 +93,8 @@ def main() -> None:
         results.append(row)
         print(f"{'PASS' if row['correct'] else 'FAIL'} {q['id']:3s} {q['question'][:70]:70s} | {row['reason']}", flush=True)
 
-    out = {"model": settings.gemini_model, "embedding_model": settings.embedding_model,
+    used = sorted({r.get("model") for r in results if r.get("model")})
+    out = {"model": ", ".join(used) or settings.gemini_model, "embedding_model": settings.embedding_model,
            "run_at": time.strftime("%Y-%m-%d %H:%M"), "results": results}
     (HERE / "results.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     write_markdown(out)
@@ -93,7 +107,7 @@ def write_markdown(out: dict) -> None:
         by_cat[r["category"]].append(r)
     total_ok = sum(r["correct"] for r in results)
     lines = [f"# Evaluation results", "",
-             f"Model: `{out['model']}` · embeddings: `{out['embedding_model']}` · run: {out['run_at']}", "",
+             f"Model that answered: `{out['model']}` · embeddings: `{out['embedding_model']}` · run: {out['run_at']}", "",
              f"**Overall: {total_ok} / {len(results)} correct ({100 * total_ok / max(len(results), 1):.0f}%)**", "",
              "| Category | Correct |", "|---|---|"]
     for cat in CATEGORIES:

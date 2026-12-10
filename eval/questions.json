@@ -78,7 +78,7 @@
      "must": [["67.9", "68", "0.679"]], "pages": [11]},
     {"id": "C4", "category": "calculation", "question": "The fraud model's threshold is lowered and it now flags 300 transactions, 95 of them fraudulent. What are its precision and recall?",
      "expected": "Precision = 95/300 = 31.7%; recall = 95/100 = 95% (there are 100 frauds).",
-     "must": [["31.7", "32%", "0.317"], ["95%", "0.95"]], "pages": [26, 28]},
+     "must": [["31.7", "32%", "0.317"], ["95%", "95.0%", "0.95"]], "pages": [26, 28]},
     {"id": "C5", "category": "calculation", "question": "A fully connected network has 4 inputs, one hidden layer of 5 units and 3 outputs. How many parameters does it have, including biases?",
      "expected": "Weights 4x5 + 5x3 = 35, biases 5 + 3 = 8, total 43.",
      "must": [["43"]], "pages": [39]},

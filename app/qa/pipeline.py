@@ -26,6 +26,13 @@ MAX_TOOL_ROUNDS = 4
 # question. Real questions about the book score 0.6-0.85, off-topic ones 0.40-0.48.
 RELEVANCE_MIN = 0.50
 
+# greetings / thanks / small talk: answered politely without searching or citing pages
+SMALL_TALK_RE = re.compile(
+    r"^\W*(hi|hello|hey|hiya|good (morning|afternoon|evening)|thanks?( you)?|thank you( very much)?|"
+    r"ok(ay)?|bye|goodbye|how are you|who are you|what can you do|help)\W*$", re.IGNORECASE)
+SMALL_TALK_ANSWER = ("Hello! I answer questions about the book \"Machine Learning Essentials\" only, "
+                     "using its text, tables, figures and formulas. Try: \"Which algorithms are slow "
+                     "to scale to big data?\"")
 IDK_RE = re.compile(r"^\W*(i\s+(?:do\s+not|don['’]t)\s+know)", re.IGNORECASE)
 CITE_GROUP_RE = re.compile(r"\[\s*(S\d+(?:\s*[,;]\s*S\d+)*)\s*\]")
 
@@ -64,6 +71,10 @@ class QAPipeline:
     def ask(self, question: str) -> AnswerResult:
         t0 = time.perf_counter()
         question = question.strip()
+        if SMALL_TALK_RE.match(question):
+            return AnswerResult(SMALL_TALK_ANSWER, [], False, {
+                "retrieved": [], "timing_s": {"search": 0.0, "total": round(time.perf_counter() - t0, 3)},
+                "tool_calls": [], "tokens": {"input": 0, "output": 0}, "gate": "small talk"})
         hits = self.index.search(question, self.top_k)
         t_search = time.perf_counter() - t0
         debug: dict = {
@@ -184,5 +195,8 @@ class QAPipeline:
         text = CITE_GROUP_RE.sub("", text)
         text = re.sub(r"[ \t]+([.,;:!?])", r"\1", text)
         text = re.sub(r"[,;]+([.!?])", r"\1", text)  # "zero, [S1]." -> "zero."
+        text = re.sub(r"\$([^$\n]{1,60})\$", r"\1", text)  # LaTeX "$k=15$" -> "k=15"
+        for latex, plain in ((r"\hat{y}", "ŷ"), (r"\times", "×"), (r"\cdot", "·"), (r"\approx", "≈")):
+            text = text.replace(latex, plain)
         text = re.sub(r"[ \t]{2,}", " ", text)
         return text.strip()

@@ -108,3 +108,9 @@ def test_ingest_rejects_non_pdf_and_broken_pdf(client, index):
     assert r.status_code == 400 and "Cannot read the PDF" in r.json()["detail"]
     r = client.post("/ingest", files={"file": ("empty.pdf", b"", "application/pdf")})
     assert r.status_code == 400 and "empty" in r.json()["detail"]
+
+
+@pytest.mark.parametrize("greeting", ["Hello", "hi!", "Thank you", "what can you do?"])
+def test_small_talk_gets_friendly_reply_without_sources(index, greeting):
+    result = QAPipeline(index, FakeLLM([])).ask(greeting)  # the LLM is never called
+    assert "Machine Learning Essentials" in result.answer and result.sources == []

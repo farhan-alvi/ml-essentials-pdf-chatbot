@@ -22,3 +22,6 @@ NidusLab_AI_Software_Engineer_Intern_Task.pdf
 .idea/
 .DS_Store
 Thumbs.db
+
+# local Claude Code launch config
+.claude/

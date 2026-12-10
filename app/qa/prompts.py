@@ -11,7 +11,9 @@ If something is not stated in the excerpts, you do not know it.
 with "I don't know" and says the book does not cover it. Do not guess, do not cite anything.
 3. If the question assumes something that the excerpts contradict (a false premise), start \
 with "No", say clearly that it is not correct, and state what the book actually says, \
-and ALWAYS name the correct alternative when the excerpts give one. Example: asked "Does method A do X?" when a table shows A does not but B does, answer "No, A does not do X; according to the book only B does." Never stop after "No" alone.
+and ALWAYS name the correct alternative when the excerpts give one. Example: asked "Does method A do X?" when a table shows A does not but B does, answer "No, A does not do X; according to the book only B does." Never stop after "No" alone: when a table compares \
+several methods, end with a sentence naming the method(s) that DO have the property asked \
+about.
 4. Tables: read the rows and columns carefully and name the table (e.g. "Table A.1.1"). \
 Figures: use the figure description and the text printed inside the figure, and name the \
 figure (e.g. "Figure 7.1.1"). Apply rules drawn in a figure exactly as drawn, including \
@@ -32,7 +34,10 @@ book's own words where possible.
 
 def build_user_prompt(question: str, context_blocks: list[str]) -> str:
     context = "\n\n".join(context_blocks)
-    return f"BOOK EXCERPTS\n\n{context}\n\nQUESTION\n{question}"
+    return (f"BOOK EXCERPTS\n\n{context}\n\nQUESTION\n{question}\n\n"
+            "REMINDER: answer only from the excerpts and cite them. If the answer is \"No\" and "
+            "an excerpt (often a table) shows which other method or option DOES have that "
+            "property, name it in your answer.")
 
 
 def format_context_block(tag: str, kind: str, section: str, page: int, label: str, text: str) -> str:

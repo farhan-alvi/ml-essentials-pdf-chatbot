@@ -1,8 +1,2088 @@
 {
- "model": "gemini-3.5-flash",
+ "model": "gemini-3.5-flash-lite",
  "embedding_model": "BAAI/bge-small-en-v1.5",
- "run_at": "2026-12-10 20:03",
+ "run_at": "2026-12-10 20:23",
  "results": [
+  {
+   "id": "T1",
+   "category": "text",
+   "question": "What is the difference between a parameter and a hyperparameter?",
+   "expected": "A parameter is learned automatically from the training data (e.g. weights); a hyperparameter is chosen by the practitioner before training (e.g. number of neighbours, tree depth) and tuned on validation data.",
+   "must": [
+    [
+     "learn"
+    ],
+    [
+     "before training",
+     "chosen by the practitioner",
+     "practitioner"
+    ]
+   ],
+   "pages": [
+    8
+   ],
+   "answer": "A parameter is an internal setting of a model whose value is learned automatically from the training data, whereas a hyperparameter is a setting chosen by the practitioner before training begins that controls the learning process or the flexibility of the model.",
+   "sources": [
+    {
+     "section": "1.6 Parameters and Hyperparameters",
+     "page": 8,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 16.807,
+   "tokens": {
+    "input": 2661,
+    "output": 51
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "1.6 Parameters and Hyperparameters",
+     8,
+     0.807
+    ],
+    [
+     "S2",
+     "1.6 Parameters and Hyperparameters",
+     8,
+     0.832
+    ],
+    [
+     "S3",
+     "5.4 Choosing Hyperparameters",
+     26,
+     0.726
+    ],
+    [
+     "S4",
+     "2.3 Optimisation",
+     13,
+     0.676
+    ],
+    [
+     "S5",
+     "7.3 Support Vector Machines",
+     35,
+     0.641
+    ],
+    [
+     "S6",
+     "3.3 Flexibility, Underfitting and Overfitting",
+     17,
+     0.581
+    ],
+    [
+     "S7",
+     "5 Model Evaluation and Selection",
+     24,
+     0.58
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 1)",
+     9,
+     0.563
+    ]
+   ]
+  },
+  {
+   "id": "T2",
+   "category": "text",
+   "question": "What is data leakage? What is the classic example the book gives?",
+   "expected": "Information not available at prediction time (or from evaluation data) gets into training; classic example: computing feature averages for scaling on the full dataset before splitting.",
+   "must": [
+    [
+     "scal",
+     "averages"
+    ],
+    [
+     "before split",
+     "full dataset"
+    ]
+   ],
+   "pages": [
+    24
+   ],
+   "answer": "Data leakage occurs when information that would not be available at prediction time, or information from the evaluation data, finds its way into training. A classic example is calculating feature averages for scaling on the full dataset before splitting it.",
+   "sources": [
+    {
+     "section": "5.1 Splitting the Data",
+     "page": 24,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 0.896,
+   "tokens": {
+    "input": 2809,
+    "output": 50
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "5.1 Splitting the Data",
+     24,
+     0.764
+    ],
+    [
+     "S2",
+     "5.1 Splitting the Data",
+     24,
+     0.633
+    ],
+    [
+     "S3",
+     "5.5 Diagnosing Problems",
+     28,
+     0.603
+    ],
+    [
+     "S4",
+     "1.2 Data, Features and Targets",
+     5,
+     0.598
+    ],
+    [
+     "S5",
+     "1.5 The Machine Learning Workflow",
+     8,
+     0.61
+    ],
+    [
+     "S6",
+     "Exercises (Chapter 6)",
+     32,
+     0.599
+    ],
+    [
+     "S7",
+     "4.2 Training a Classifier",
+     21,
+     0.576
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 2)",
+     14,
+     0.587
+    ]
+   ]
+  },
+  {
+   "id": "T3",
+   "category": "text",
+   "question": "What does the k-means++ initialisation do?",
+   "expected": "It spreads the starting centroids apart, which greatly reduces the risk of a poor local optimum.",
+   "must": [
+    [
+     "spread"
+    ]
+   ],
+   "pages": [
+    43
+   ],
+   "answer": "The k-means++ initialisation spreads the starting centroids apart and greatly reduces the risk of settling down at a local optimum.",
+   "sources": [
+    {
+     "section": "9.1 Clustering",
+     "page": 43,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.392,
+   "tokens": {
+    "input": 3154,
+    "output": 28
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "9.1 Clustering",
+     43,
+     0.755
+    ],
+    [
+     "S2",
+     "9.1 Clustering",
+     43,
+     0.689
+    ],
+    [
+     "S3",
+     "8.4 Training Networks Well",
+     40,
+     0.681
+    ],
+    [
+     "S4",
+     "9.1 Clustering",
+     43,
+     0.687
+    ],
+    [
+     "S5",
+     "Exercises (Chapter 9)",
+     46,
+     0.663
+    ],
+    [
+     "S6",
+     "Table 9.3.1",
+     46,
+     0.658
+    ],
+    [
+     "S7",
+     "Figure 9.1.1",
+     43,
+     0.64
+    ],
+    [
+     "S8",
+     "9.3 Dimensionality Reduction",
+     46,
+     0.626
+    ]
+   ]
+  },
+  {
+   "id": "T4",
+   "category": "text",
+   "question": "In the medical test worked example, what fraction of positive results are true cases?",
+   "expected": "Only 95 of 590 positives, about 16%.",
+   "must": [
+    [
+     "16"
+    ]
+   ],
+   "pages": [
+    11
+   ],
+   "answer": "In the medical test worked example, of the 590 positive results, only 95—about 16%—are true cases.",
+   "sources": [
+    {
+     "section": "2.2 Probability and Uncertainty",
+     "page": 11,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.988,
+   "tokens": {
+    "input": 2926,
+    "output": 34
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "2.2 Probability and Uncertainty",
+     11,
+     0.777
+    ],
+    [
+     "S2",
+     "Exercises (Chapter 2)",
+     14,
+     0.69
+    ],
+    [
+     "S3",
+     "5.3 Measuring Classification Performance",
+     25,
+     0.65
+    ],
+    [
+     "S4",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.579
+    ],
+    [
+     "S5",
+     "Figure 5.3.1",
+     27,
+     0.578
+    ],
+    [
+     "S6",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.559
+    ],
+    [
+     "S7",
+     "Table 5.3.1",
+     25,
+     0.565
+    ],
+    [
+     "S8",
+     "6.1 k-Nearest Neighbours",
+     30,
+     0.535
+    ]
+   ]
+  },
+  {
+   "id": "T5",
+   "category": "text",
+   "question": "Why is Naïve Bayes usually poorly calibrated and overconfident?",
+   "expected": "Because it treats correlated clues as independent evidence.",
+   "must": [
+    [
+     "independent"
+    ],
+    [
+     "correlated"
+    ]
+   ],
+   "pages": [
+    31
+   ],
+   "answer": "Naïve Bayes is usually poorly calibrated and overconfident because it treats correlated clues as independent evidence.",
+   "sources": [
+    {
+     "section": "6.2 Naïve Bayes",
+     "page": 31,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.617,
+   "tokens": {
+    "input": 2858,
+    "output": 23
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "6.2 Naïve Bayes",
+     31,
+     0.77
+    ],
+    [
+     "S2",
+     "Table 6.2.1",
+     31,
+     0.716
+    ],
+    [
+     "S3",
+     "Exercises (Chapter 6)",
+     32,
+     0.718
+    ],
+    [
+     "S4",
+     "6 Nearest Neighbours and Naïve Bayes",
+     29,
+     0.716
+    ],
+    [
+     "S5",
+     "6.2 Naïve Bayes",
+     31,
+     0.714
+    ],
+    [
+     "S6",
+     "6.2 Naïve Bayes",
+     30,
+     0.697
+    ],
+    [
+     "S7",
+     "6.2 Naïve Bayes",
+     31,
+     0.662
+    ],
+    [
+     "S8",
+     "6.2 Naïve Bayes",
+     30,
+     0.702
+    ]
+   ]
+  },
+  {
+   "id": "T6",
+   "category": "text",
+   "false_premise": true,
+   "question": "Since neural networks have convex objectives, any minimum gradient descent finds is the best one, right?",
+   "expected": "No. The book says linear regression, logistic regression and SVMs have convex objectives; neural networks do not.",
+   "must": [
+    [
+     "no",
+     "not"
+    ],
+    [
+     "neural networks do not",
+     "not convex",
+     "non-convex",
+     "do not have convex",
+     "don't have convex",
+     "not have convex"
+    ]
+   ],
+   "pages": [
+    12
+   ],
+   "answer": "No, neural networks do not have convex objectives and their minima are not guaranteed to be the best possible one; according to the book, linear regression, logistic regression, and support vector machines have convex objectives, whereas neural networks do not.",
+   "sources": [
+    {
+     "section": "2.3 Optimisation",
+     "page": 12,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.298,
+   "tokens": {
+    "input": 3150,
+    "output": 50
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "2.3 Optimisation",
+     12,
+     0.774
+    ],
+    [
+     "S2",
+     "Table 2.3.1",
+     13,
+     0.725
+    ],
+    [
+     "S3",
+     "Exercises (Chapter 2)",
+     14,
+     0.734
+    ],
+    [
+     "S4",
+     "Equation (2.3.1)",
+     13,
+     0.733
+    ],
+    [
+     "S5",
+     "2.3 Optimisation",
+     13,
+     0.741
+    ],
+    [
+     "S6",
+     "Figure 2.3.1",
+     13,
+     0.701
+    ],
+    [
+     "S7",
+     "2.3 Optimisation",
+     13,
+     0.67
+    ],
+    [
+     "S8",
+     "2.3 Optimisation",
+     12,
+     0.705
+    ]
+   ]
+  },
+  {
+   "id": "T7",
+   "category": "text",
+   "question": "What does dropout do during training, and is it used when making predictions?",
+   "expected": "It randomly switches off a fraction of units during each training step; all units are used when making predictions.",
+   "must": [
+    [
+     "switch",
+     "turns off",
+     "drops"
+    ],
+    [
+     "all units"
+    ]
+   ],
+   "pages": [
+    41
+   ],
+   "answer": "Dropout randomly switches off a fraction of the units during each training step to force the network not to rely on any single unit. All units are used when making predictions.",
+   "sources": [
+    {
+     "section": "8.4 Training Networks Well",
+     "page": 41,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.198,
+   "tokens": {
+    "input": 2848,
+    "output": 39
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "8.4 Training Networks Well",
+     41,
+     0.841
+    ],
+    [
+     "S2",
+     "5.1 Splitting the Data",
+     24,
+     0.698
+    ],
+    [
+     "S3",
+     "Figure 5.5.1",
+     27,
+     0.675
+    ],
+    [
+     "S4",
+     "1.4 Learning and Generalisation",
+     7,
+     0.751
+    ],
+    [
+     "S5",
+     "Exercises (Chapter 7)",
+     37,
+     0.649
+    ],
+    [
+     "S6",
+     "1.4 Learning and Generalisation",
+     7,
+     0.624
+    ],
+    [
+     "S7",
+     "1.3 Types of Learning",
+     6,
+     0.595
+    ],
+    [
+     "S8",
+     "8.2 Activation Functions",
+     39,
+     0.594
+    ]
+   ]
+  },
+  {
+   "id": "B1",
+   "category": "table",
+   "question": "Which algorithms are slow to scale to big data?",
+   "expected": "k-NN and kernel SVM (Table A.1.1, p.47).",
+   "must": [
+    [
+     "k-nearest",
+     "k-nn"
+    ],
+    [
+     "kernel svm"
+    ]
+   ],
+   "pages": [
+    47
+   ],
+   "answer": "According to Table A.1.1, the algorithms that are slow to scale to big data are k-nearest neighbours and kernel SVM.",
+   "sources": [
+    {
+     "section": "A.1 Algorithm Selection Guide",
+     "page": 47,
+     "type": "table",
+     "label": "Table A.1.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 16.455,
+   "tokens": {
+    "input": 3271,
+    "output": 31
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Table A.1.1",
+     47,
+     0.731
+    ],
+    [
+     "S2",
+     "5.1 Splitting the Data",
+     24,
+     0.632
+    ],
+    [
+     "S3",
+     "9.3 Dimensionality Reduction",
+     46,
+     0.615
+    ],
+    [
+     "S4",
+     "1.6 Parameters and Hyperparameters",
+     8,
+     0.611
+    ],
+    [
+     "S5",
+     "1.4 Learning and Generalisation",
+     7,
+     0.599
+    ],
+    [
+     "S6",
+     "Table 2.3.1",
+     13,
+     0.658
+    ],
+    [
+     "S7",
+     "1.2 Data, Features and Targets",
+     6,
+     0.547
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 6)",
+     32,
+     0.647
+    ]
+   ]
+  },
+  {
+   "id": "B2",
+   "category": "table",
+   "false_premise": true,
+   "question": "Does ridge regression set weights to exactly zero?",
+   "expected": "No, only lasso does (Table 3.5.1, p.18).",
+   "must": [
+    [
+     "no"
+    ],
+    [
+     "lasso"
+    ]
+   ],
+   "pages": [
+    17,
+    18
+   ],
+   "answer": "No, ridge regression does not set weights to exactly zero; according to the book, lasso regression is the one that sets weights exactly to zero.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    },
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.198,
+   "tokens": {
+    "input": 2864,
+    "output": 35
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "3.5 Regularisation",
+     17,
+     0.849
+    ],
+    [
+     "S2",
+     "Table 3.5.1",
+     18,
+     0.754
+    ],
+    [
+     "S3",
+     "3.5 Regularisation",
+     18,
+     0.737
+    ],
+    [
+     "S4",
+     "3.6 Measuring Regression Quality",
+     19,
+     0.725
+    ],
+    [
+     "S5",
+     "3.5 Regularisation",
+     18,
+     0.695
+    ],
+    [
+     "S6",
+     "3.3 Flexibility, Underfitting and Overfitting",
+     16,
+     0.632
+    ],
+    [
+     "S7",
+     "Equation (4.1.1)",
+     20,
+     0.622
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 3)",
+     19,
+     0.677
+    ]
+   ]
+  },
+  {
+   "id": "B3",
+   "category": "table",
+   "question": "Which activation function has an output range of -1 to 1?",
+   "expected": "tanh (Table 8.2.1).",
+   "must": [
+    [
+     "tanh"
+    ]
+   ],
+   "pages": [
+    39,
+    40
+   ],
+   "answer": "According to Table 8.2.1 and Figure 8.2.1, tanh has an output range of −1 to 1.",
+   "sources": [
+    {
+     "section": "8.2 Activation Functions",
+     "page": 40,
+     "type": "table",
+     "label": "Table 8.2.1"
+    },
+    {
+     "section": "8.2 Activation Functions",
+     "page": 39,
+     "type": "figure",
+     "label": "Figure 8.2.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 5.909,
+   "tokens": {
+    "input": 3234,
+    "output": 36
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Table 8.2.1",
+     40,
+     0.776
+    ],
+    [
+     "S2",
+     "8.2 Activation Functions",
+     39,
+     0.716
+    ],
+    [
+     "S3",
+     "Figure 8.2.1",
+     39,
+     0.706
+    ],
+    [
+     "S4",
+     "8.2 Activation Functions",
+     39,
+     0.713
+    ],
+    [
+     "S5",
+     "8.3 How Networks Learn",
+     40,
+     0.598
+    ],
+    [
+     "S6",
+     "Figure 8.1.1",
+     39,
+     0.612
+    ],
+    [
+     "S7",
+     "8.1 From Neurons to Networks",
+     38,
+     0.607
+    ],
+    [
+     "S8",
+     "8.1 From Neurons to Networks",
+     38,
+     0.571
+    ]
+   ]
+  },
+  {
+   "id": "B4",
+   "category": "table",
+   "question": "What does bagging mainly reduce, and what does gradient boosting mainly reduce?",
+   "expected": "Bagging / random forest mainly reduces variance; gradient boosting mainly reduces bias (Table 7.2.1).",
+   "must": [
+    [
+     "variance"
+    ],
+    [
+     "bias"
+    ]
+   ],
+   "pages": [
+    35
+   ],
+   "answer": "Bagging mainly reduces variance, while gradient boosting mainly reduces bias.",
+   "sources": [
+    {
+     "section": "7.2 Ensemble Methods",
+     "page": 35,
+     "type": "table",
+     "label": "Table 7.2.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 10.808,
+   "tokens": {
+    "input": 2891,
+    "output": 16
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Table 7.2.1",
+     35,
+     0.738
+    ],
+    [
+     "S2",
+     "7.2 Ensemble Methods",
+     35,
+     0.686
+    ],
+    [
+     "S3",
+     "2.3 Optimisation",
+     13,
+     0.664
+    ],
+    [
+     "S4",
+     "Exercises (Chapter 7)",
+     37,
+     0.674
+    ],
+    [
+     "S5",
+     "Equation (2.3.1)",
+     13,
+     0.65
+    ],
+    [
+     "S6",
+     "7.2 Ensemble Methods",
+     35,
+     0.625
+    ],
+    [
+     "S7",
+     "7.3 Support Vector Machines",
+     37,
+     0.627
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 2)",
+     14,
+     0.658
+    ]
+   ]
+  },
+  {
+   "id": "B5",
+   "category": "table",
+   "question": "In the toy housing dataset, what is the price of the house with an area of 150 m²?",
+   "expected": "360 (thousand dollars), house 4 in Table 1.2.1.",
+   "must": [
+    [
+     "360"
+    ]
+   ],
+   "pages": [
+    6
+   ],
+   "answer": "In the toy housing dataset, the house with an area of 150 m² has a price of $360 000. (Using the book's fitted house-price model for House 4, which has an area of 150 m² and an age of 10 years, the predicted price is 340 thousand dollars).\n\nWorking (calculated in Python with the book's formula):\nBook model (p.16): price = 40 + 2.1 × area − 1.5 × age (in thousands of dollars)\n= 40 + 2.1 × 150 − 1.5 × 10\n= 40 + 315 − 15\n= 340 thousand dollars = $340,000",
+   "sources": [
+    {
+     "section": "1.2 Data, Features and Targets",
+     "page": 6,
+     "type": "table",
+     "label": "Table 1.2.1"
+    },
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "house_price_model"
+   ],
+   "seconds": 2.852,
+   "tokens": {
+    "input": 7193,
+    "output": 116
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Table 1.2.1",
+     6,
+     0.715
+    ],
+    [
+     "S2",
+     "3.2 Fitting by Least Squares",
+     16,
+     0.641
+    ],
+    [
+     "S3",
+     "1.2 Data, Features and Targets",
+     5,
+     0.51
+    ],
+    [
+     "S4",
+     "Exercises (Chapter 3)",
+     19,
+     0.564
+    ],
+    [
+     "S5",
+     "8.3 How Networks Learn",
+     40,
+     0.496
+    ],
+    [
+     "S6",
+     "2.1 Representing Data",
+     10,
+     0.486
+    ],
+    [
+     "S7",
+     "6.1 k-Nearest Neighbours",
+     29,
+     0.488
+    ],
+    [
+     "S8",
+     "6.1 k-Nearest Neighbours",
+     30,
+     0.485
+    ]
+   ]
+  },
+  {
+   "id": "B6",
+   "category": "table",
+   "question": "Which distance measure is typically used for binary codes and categorical data?",
+   "expected": "Hamming distance (Table 6.1.1).",
+   "must": [
+    [
+     "hamming"
+    ]
+   ],
+   "pages": [
+    30
+   ],
+   "answer": "The Hamming distance is typically used for binary codes and categorical data.",
+   "sources": [
+    {
+     "section": "6.1 k-Nearest Neighbours",
+     "page": 30,
+     "type": "table",
+     "label": "Table 6.1.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.402,
+   "tokens": {
+    "input": 3022,
+    "output": 16
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Table 6.1.1",
+     30,
+     0.742
+    ],
+    [
+     "S2",
+     "2.1 Representing Data",
+     10,
+     0.697
+    ],
+    [
+     "S3",
+     "1.2 Data, Features and Targets",
+     6,
+     0.69
+    ],
+    [
+     "S4",
+     "6.1 k-Nearest Neighbours",
+     30,
+     0.629
+    ],
+    [
+     "S5",
+     "4.3 More Than Two Classes",
+     22,
+     0.605
+    ],
+    [
+     "S6",
+     "Table 5.3.1",
+     25,
+     0.661
+    ],
+    [
+     "S7",
+     "2.1 Representing Data",
+     10,
+     0.6
+    ],
+    [
+     "S8",
+     "9.3 Dimensionality Reduction",
+     46,
+     0.603
+    ]
+   ]
+  },
+  {
+   "id": "B7",
+   "category": "table",
+   "false_premise": true,
+   "question": "Lasso has a direct formula like ridge, so which one is faster to compute?",
+   "expected": "False premise: Table 3.5.1 says lasso has no direct formula (OLS and ridge do).",
+   "must": [
+    [
+     "no direct formula",
+     "does not have a direct formula",
+     "doesn't have a direct formula",
+     "not have a direct formula",
+     "no\""
+    ]
+   ],
+   "pages": [
+    18
+   ],
+   "answer": "No, lasso does not have a direct formula like ridge; according to Table 3.5.1, ordinary least squares and ridge have a direct formula, whereas lasso does not.",
+   "sources": [
+    {
+     "section": "3.5 Regularisation",
+     "page": 18,
+     "type": "table",
+     "label": "Table 3.5.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.199,
+   "tokens": {
+    "input": 2762,
+    "output": 40
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Table 3.5.1",
+     18,
+     0.769
+    ],
+    [
+     "S2",
+     "Exercises (Chapter 3)",
+     19,
+     0.722
+    ],
+    [
+     "S3",
+     "3.5 Regularisation",
+     18,
+     0.735
+    ],
+    [
+     "S4",
+     "3.6 Measuring Regression Quality",
+     19,
+     0.65
+    ],
+    [
+     "S5",
+     "3.5 Regularisation",
+     18,
+     0.718
+    ],
+    [
+     "S6",
+     "3.5 Regularisation",
+     17,
+     0.706
+    ],
+    [
+     "S7",
+     "7.3 Support Vector Machines",
+     36,
+     0.639
+    ],
+    [
+     "S8",
+     "7.3 Support Vector Machines",
+     36,
+     0.628
+    ]
+   ]
+  },
+  {
+   "id": "F1",
+   "category": "figure",
+   "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+   "expected": "No, reject: income above 40k leads to 'Debt ratio above 0.45?', and 0.5 > 0.45 gives Reject (Figure 7.1.1, p.33).",
+   "must": [
+    [
+     "reject"
+    ]
+   ],
+   "must_not": [
+    "approved."
+   ],
+   "pages": [
+    33
+   ],
+   "answer": "No, the loan application is not approved; according to Figure 7.1.1, if income is above 40k and the debt ratio is above 0.45, the decision is to reject.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 4.477,
+   "tokens": {
+    "input": 3100,
+    "output": 48
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Figure 7.1.1",
+     33,
+     0.803
+    ],
+    [
+     "S2",
+     "6.1 k-Nearest Neighbours",
+     30,
+     0.601
+    ],
+    [
+     "S3",
+     "7.1 Decision Trees",
+     33,
+     0.573
+    ],
+    [
+     "S4",
+     "7.1 Decision Trees",
+     33,
+     0.552
+    ],
+    [
+     "S5",
+     "Figure 7.1.2",
+     34,
+     0.552
+    ],
+    [
+     "S6",
+     "4.2 Training a Classifier",
+     21,
+     0.578
+    ],
+    [
+     "S7",
+     "7.1 Decision Trees",
+     34,
+     0.544
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 3)",
+     19,
+     0.557
+    ]
+   ]
+  },
+  {
+   "id": "F2",
+   "category": "figure",
+   "question": "In the loan decision tree, an applicant earns less than 40k but has a guarantor. What is the decision?",
+   "expected": "Approve (Figure 7.1.1).",
+   "must": [
+    [
+     "approve"
+    ]
+   ],
+   "pages": [
+    33
+   ],
+   "answer": "In the loan decision tree, an applicant who earns 40k or less and has a guarantor is approved.",
+   "sources": [
+    {
+     "section": "7.1 Decision Trees",
+     "page": 33,
+     "type": "figure",
+     "label": "Figure 7.1.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.4,
+   "tokens": {
+    "input": 2880,
+    "output": 26
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Figure 7.1.1",
+     33,
+     0.797
+    ],
+    [
+     "S2",
+     "7.1 Decision Trees",
+     33,
+     0.609
+    ],
+    [
+     "S3",
+     "6.1 k-Nearest Neighbours",
+     30,
+     0.586
+    ],
+    [
+     "S4",
+     "7.1 Decision Trees",
+     34,
+     0.563
+    ],
+    [
+     "S5",
+     "7.1 Decision Trees",
+     33,
+     0.579
+    ],
+    [
+     "S6",
+     "7.1 Decision Trees",
+     34,
+     0.627
+    ],
+    [
+     "S7",
+     "7.1 Decision Trees",
+     34,
+     0.567
+    ],
+    [
+     "S8",
+     "7.1 Decision Trees",
+     33,
+     0.574
+    ]
+   ]
+  },
+  {
+   "id": "F3",
+   "category": "figure",
+   "question": "In the ROC curve figure, which classifier has the higher AUC and what is its value?",
+   "expected": "k-NN with k = 15, AUC 0.95 (logistic regression 0.86), Figure 5.3.1.",
+   "must": [
+    [
+     "k-nn",
+     "k-nearest",
+     "knn"
+    ],
+    [
+     "0.95"
+    ]
+   ],
+   "pages": [
+    27
+   ],
+   "answer": "In the ROC curve figure, the k-NN (k=15) classifier has the higher AUC with a value of 0.95.",
+   "sources": [
+    {
+     "section": "5.3 Measuring Classification Performance",
+     "page": 27,
+     "type": "figure",
+     "label": "Figure 5.3.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 4.069,
+   "tokens": {
+    "input": 3080,
+    "output": 34
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.816
+    ],
+    [
+     "S2",
+     "Figure 5.3.1",
+     27,
+     0.778
+    ],
+    [
+     "S3",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.732
+    ],
+    [
+     "S4",
+     "5.5 Diagnosing Problems",
+     27,
+     0.6
+    ],
+    [
+     "S5",
+     "4.1 Logistic Regression",
+     20,
+     0.604
+    ],
+    [
+     "S6",
+     "Table 5.3.1",
+     25,
+     0.617
+    ],
+    [
+     "S7",
+     "Figure 3.3.1",
+     17,
+     0.577
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 5)",
+     28,
+     0.598
+    ]
+   ]
+  },
+  {
+   "id": "F4",
+   "category": "figure",
+   "question": "At roughly which epoch is the early stopping line drawn in the training/validation loss figure?",
+   "expected": "About epoch 75-76 (Figure 5.5.1); this number appears only in the figure.",
+   "must": [
+    [
+     "75",
+     "76",
+     "77",
+     "78"
+    ]
+   ],
+   "pages": [
+    27
+   ],
+   "answer": "The early stopping line is drawn at about epoch 76.",
+   "sources": [
+    {
+     "section": "5.5 Diagnosing Problems",
+     "page": 27,
+     "type": "figure",
+     "label": "Figure 5.5.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 1.809,
+   "tokens": {
+    "input": 3312,
+    "output": 16
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Figure 5.5.1",
+     27,
+     0.817
+    ],
+    [
+     "S2",
+     "5.5 Diagnosing Problems",
+     27,
+     0.734
+    ],
+    [
+     "S3",
+     "8.3 How Networks Learn",
+     40,
+     0.692
+    ],
+    [
+     "S4",
+     "1.4 Learning and Generalisation",
+     7,
+     0.66
+    ],
+    [
+     "S5",
+     "Figure 3.2.1",
+     16,
+     0.634
+    ],
+    [
+     "S6",
+     "Figure 1.5.1",
+     8,
+     0.655
+    ],
+    [
+     "S7",
+     "4.2 Training a Classifier",
+     21,
+     0.626
+    ],
+    [
+     "S8",
+     "A.2 Project Checklist",
+     47,
+     0.646
+    ]
+   ]
+  },
+  {
+   "id": "F5",
+   "category": "figure",
+   "question": "What is the equation of the fitted line in the least-squares figure?",
+   "expected": "y-hat = 1.91x + 3.43 (Figure 3.2.1, text inside the plot).",
+   "must": [
+    [
+     "1.91"
+    ],
+    [
+     "3.43"
+    ]
+   ],
+   "pages": [
+    16
+   ],
+   "answer": "The equation of the fitted line in the least-squares figure is $\\hat{y} = 1.91x + 3.43$.",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "figure",
+     "label": "Figure 3.2.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 0.841,
+   "tokens": {
+    "input": 3685,
+    "output": 36
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Figure 3.2.1",
+     16,
+     0.807
+    ],
+    [
+     "S2",
+     "Equation (3.1.1)",
+     15,
+     0.652
+    ],
+    [
+     "S3",
+     "3.2 Fitting by Least Squares",
+     16,
+     0.726
+    ],
+    [
+     "S4",
+     "Table 9.3.1",
+     46,
+     0.624
+    ],
+    [
+     "S5",
+     "3.1 The Linear Model",
+     15,
+     0.627
+    ],
+    [
+     "S6",
+     "Figure 3.4.1",
+     18,
+     0.61
+    ],
+    [
+     "S7",
+     "Figure 4.1.1",
+     21,
+     0.63
+    ],
+    [
+     "S8",
+     "Figure 5.5.1",
+     27,
+     0.595
+    ]
+   ]
+  },
+  {
+   "id": "F6",
+   "category": "figure",
+   "question": "In the bias-variance figure, what happens to the expected test error as model complexity increases?",
+   "expected": "It is U-shaped: it falls, reaches a minimum at the sweet spot in the middle, then rises (Figure 3.4.1).",
+   "must": [
+    [
+     "u-shape",
+     "sweet spot",
+     "minimum",
+     "lowest"
+    ]
+   ],
+   "pages": [
+    17,
+    18
+   ],
+   "answer": "As model complexity increases, the expected test error is U-shaped: it falls to a minimum of about 0.7 at the sweet spot in the middle, and then rises again to about 1.25 at high complexity.",
+   "sources": [
+    {
+     "section": "3.4 The Bias–Variance Trade-off",
+     "page": 18,
+     "type": "figure",
+     "label": "Figure 3.4.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [],
+   "seconds": 0.951,
+   "tokens": {
+    "input": 3205,
+    "output": 51
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Figure 3.4.1",
+     18,
+     0.826
+    ],
+    [
+     "S2",
+     "3.4 The Bias–Variance Trade-off",
+     17,
+     0.708
+    ],
+    [
+     "S3",
+     "3.2 Fitting by Least Squares",
+     15,
+     0.657
+    ],
+    [
+     "S4",
+     "Table 5.5.1",
+     28,
+     0.646
+    ],
+    [
+     "S5",
+     "3.4 The Bias–Variance Trade-off",
+     17,
+     0.759
+    ],
+    [
+     "S6",
+     "2.2 Probability and Uncertainty",
+     11,
+     0.667
+    ],
+    [
+     "S7",
+     "5.5 Diagnosing Problems",
+     27,
+     0.648
+    ],
+    [
+     "S8",
+     "Exercises (Chapter 4)",
+     23,
+     0.664
+    ]
+   ]
+  },
+  {
+   "id": "F7",
+   "category": "figure",
+   "question": "In the network diagram, how many units are in each hidden layer and how many outputs are there?",
+   "expected": "Two hidden layers of four units each, and two outputs (Figure 8.1.1).",
+   "must": [
+    [
+     "four",
+     "4"
+    ],
+    [
+     "two",
+     "2"
+    ]
+   ],
+   "pages": [
+    39
+   ],
+   "answer": "In the network diagram, there are four units in each hidden layer and two outputs.",
+   "sources": [
+    {
+     "section": "8.1 From Neurons to Networks",
+     "page": 39,
+     "type": "figure",
+     "label": "Figure 8.1.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "evaluate_expression"
+   ],
+   "seconds": 3.236,
+   "tokens": {
+    "input": 6340,
+    "output": 36
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Figure 8.1.1",
+     39,
+     0.796
+    ],
+    [
+     "S2",
+     "8 Neural Networks",
+     38,
+     0.661
+    ],
+    [
+     "S3",
+     "8.1 From Neurons to Networks",
+     38,
+     0.691
+    ],
+    [
+     "S4",
+     "8.3 How Networks Learn",
+     40,
+     0.636
+    ],
+    [
+     "S5",
+     "8.1 From Neurons to Networks",
+     38,
+     0.635
+    ],
+    [
+     "S6",
+     "8.3 How Networks Learn",
+     40,
+     0.649
+    ],
+    [
+     "S7",
+     "Table 8.2.1",
+     40,
+     0.653
+    ],
+    [
+     "S8",
+     "8.2 Activation Functions",
+     39,
+     0.679
+    ]
+   ]
+  },
+  {
+   "id": "C1",
+   "category": "calculation",
+   "question": "House-price model: 70 m², 5 years old. Price?",
+   "expected": "$179,500 = 40 + 2.1 x 70 - 1.5 x 5 (thousand dollars), p.16.",
+   "must": [
+    [
+     "179,500",
+     "179.5"
+    ]
+   ],
+   "pages": [
+    16
+   ],
+   "answer": "Using the house-price model, the predicted price for a 70 m² house aged 5 years is 179.5 thousand dollars ($179,500).\n\nWorking (calculated in Python with the book's formula):\nBook model (p.16): price = 40 + 2.1 × area − 1.5 × age (in thousands of dollars)\n= 40 + 2.1 × 70 − 1.5 × 5\n= 40 + 147 − 7.5\n= 179.5 thousand dollars = $179,500",
+   "sources": [
+    {
+     "section": "Exercises (Chapter 3)",
+     "page": 19,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "house_price_model"
+   ],
+   "seconds": 6.216,
+   "tokens": {
+    "input": 6784,
+    "output": 73
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Exercises (Chapter 3)",
+     19,
+     0.672
+    ],
+    [
+     "S2",
+     "Table 1.2.1",
+     6,
+     0.682
+    ],
+    [
+     "S3",
+     "3.2 Fitting by Least Squares",
+     16,
+     0.706
+    ],
+    [
+     "S4",
+     "4.2 Training a Classifier",
+     21,
+     0.546
+    ],
+    [
+     "S5",
+     "Exercises (Chapter 5)",
+     28,
+     0.529
+    ],
+    [
+     "S6",
+     "6.1 k-Nearest Neighbours",
+     30,
+     0.528
+    ],
+    [
+     "S7",
+     "8.3 How Networks Learn",
+     40,
+     0.527
+    ],
+    [
+     "S8",
+     "9.2 Gaussian Mixture Models",
+     44,
+     0.487
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "category": "calculation",
+   "question": "Using the book's house-price model, what is the predicted price of a 120 m² house that is 4 years old?",
+   "expected": "40 + 252 - 6 = 286 thousand dollars = $286,000.",
+   "must": [
+    [
+     "286"
+    ]
+   ],
+   "pages": [
+    16
+   ],
+   "answer": "Using the house-price model from the book, the predicted price of a 120 m² house that is 4 years old is 286 thousand dollars.\n\nWorking (calculated in Python with the book's formula):\nBook model (p.16): price = 40 + 2.1 × area − 1.5 × age (in thousands of dollars)\n= 40 + 2.1 × 120 − 1.5 × 4\n= 40 + 252 − 6\n= 286 thousand dollars = $286,000",
+   "sources": [
+    {
+     "section": "3.2 Fitting by Least Squares",
+     "page": 16,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "house_price_model"
+   ],
+   "seconds": 2.437,
+   "tokens": {
+    "input": 7454,
+    "output": 66
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "3.2 Fitting by Least Squares",
+     16,
+     0.693
+    ],
+    [
+     "S2",
+     "Exercises (Chapter 3)",
+     19,
+     0.639
+    ],
+    [
+     "S3",
+     "Table 1.2.1",
+     6,
+     0.656
+    ],
+    [
+     "S4",
+     "8.3 How Networks Learn",
+     40,
+     0.551
+    ],
+    [
+     "S5",
+     "4.2 Training a Classifier",
+     21,
+     0.491
+    ],
+    [
+     "S6",
+     "A.4 Further Reading",
+     48,
+     0.487
+    ],
+    [
+     "S7",
+     "Equation (3.1.1)",
+     15,
+     0.463
+    ],
+    [
+     "S8",
+     "Figure 4.1.1",
+     21,
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "category": "calculation",
+   "question": "In the medical test example, if the disease affected 10% of people instead of 1%, what fraction of positive results would be true cases?",
+   "expected": "950 true positives, 450 false positives: 950 / 1400 = about 67.9%.",
+   "must": [
+    [
+     "67.9",
+     "68",
+     "0.679"
+    ]
+   ],
+   "pages": [
+    11
+   ],
+   "answer": "If the disease affected 10% of people instead of 1%, about 67.9% of positive results would be true cases.\n\nWorking (calculated in Python with the book's formula):\nBayes' theorem (Equation 2.2.1): P(condition | positive) = P(positive | condition) × P(condition) / P(positive)\nOut of 10 000 people: 1000 have the condition (10%), 9000 do not.\nTrue positives = 1000 × 0.95 = 950\nFalse positives = 9000 × 0.05 = 450\nP(condition | positive) = 950 / (950 + 450) = 0.6786 ≈ 67.9%",
+   "sources": [
+    {
+     "section": "2.2 Probability and Uncertainty",
+     "page": 11,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "2.2 Probability and Uncertainty",
+     "page": 11,
+     "type": "formula",
+     "label": "Equation (2.2.1)"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "bayes_posterior"
+   ],
+   "seconds": 2.721,
+   "tokens": {
+    "input": 6127,
+    "output": 79
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "2.2 Probability and Uncertainty",
+     11,
+     0.823
+    ],
+    [
+     "S2",
+     "Exercises (Chapter 2)",
+     14,
+     0.674
+    ],
+    [
+     "S3",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.579
+    ],
+    [
+     "S4",
+     "Figure 5.3.1",
+     27,
+     0.553
+    ],
+    [
+     "S5",
+     "5.3 Measuring Classification Performance",
+     25,
+     0.608
+    ],
+    [
+     "S6",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.541
+    ],
+    [
+     "S7",
+     "Table 5.3.1",
+     25,
+     0.552
+    ],
+    [
+     "S8",
+     "5.3 Measuring Classification Performance",
+     26,
+     0.532
+    ]
+   ]
+  },
   {
    "id": "C4",
    "category": "calculation",
@@ -16,6 +2096,7 @@
     ],
     [
      "95%",
+     "95.0%",
      "0.95"
     ]
    ],
@@ -23,7 +2104,7 @@
     26,
     28
    ],
-   "answer": "Precision is 31.7% and recall is 95.0%.\n\nWorking (calculated in Python with the book's formula):\nPrecision calculation for Exercise 5.1: 95 / 300: 95 / 300 = 0.3167\n\nRecall calculation for Exercise 5.1 using total actual frauds (100) from worked example S2: 95 / 100 = 0.95",
+   "answer": "Based on the total of 100 fraudulent transactions given in the worked example, precision is 31.7% and recall is 95.0%.\n\nWorking (calculated in Python with the book's formula):\nPrecision calculation: 95 / 300: (95/300)*100 = 31.6667\n\nRecall calculation: 95 out of 100 fraudulent transactions total from the worked example: (95/100)*100 = 95",
    "sources": [
     {
      "section": "Exercises (Chapter 5)",
@@ -44,10 +2125,10 @@
     "evaluate_expression",
     "evaluate_expression"
    ],
-   "seconds": 61.041,
+   "seconds": 21.472,
    "tokens": {
-    "input": 9142,
-    "output": 118
+    "input": 9337,
+    "output": 133
    },
    "model": "gemini-3.5-flash-lite",
    "retrieved": [
@@ -98,6 +2179,673 @@
      "5.3 Measuring Classification Performance",
      26,
      0.571
+    ]
+   ]
+  },
+  {
+   "id": "C5",
+   "category": "calculation",
+   "question": "A fully connected network has 4 inputs, one hidden layer of 5 units and 3 outputs. How many parameters does it have, including biases?",
+   "expected": "Weights 4x5 + 5x3 = 35, biases 5 + 3 = 8, total 43.",
+   "must": [
+    [
+     "43"
+    ]
+   ],
+   "pages": [
+    39
+   ],
+   "answer": "Total parameters = 35 + 8 = 43.\n\nWorking (calculated in Python with the book's formula):\nLayers 4 - 5 - 3\nWeights = 4×5 + 5×3 = 20 + 15 = 35\nBiases (one per non-input unit) = 5 + 3 = 8\nTotal parameters = 35 + 8 = 43",
+   "sources": [
+    {
+     "section": "8.1 From Neurons to Networks",
+     "page": 39,
+     "type": "figure",
+     "label": "Figure 8.1.1"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "mlp_parameter_count"
+   ],
+   "seconds": 4.683,
+   "tokens": {
+    "input": 6077,
+    "output": 39
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Figure 8.1.1",
+     39,
+     0.846
+    ],
+    [
+     "S2",
+     "8.1 From Neurons to Networks",
+     38,
+     0.692
+    ],
+    [
+     "S3",
+     "8.1 From Neurons to Networks",
+     38,
+     0.65
+    ],
+    [
+     "S4",
+     "8.1 From Neurons to Networks",
+     38,
+     0.673
+    ],
+    [
+     "S5",
+     "8 Neural Networks",
+     38,
+     0.67
+    ],
+    [
+     "S6",
+     "8.2 Activation Functions",
+     39,
+     0.675
+    ],
+    [
+     "S7",
+     "8.3 How Networks Learn",
+     40,
+     0.647
+    ],
+    [
+     "S8",
+     "8.3 How Networks Learn",
+     40,
+     0.647
+    ]
+   ]
+  },
+  {
+   "id": "C6",
+   "category": "calculation",
+   "question": "A logistic regression weight is 0.7. By what factor does a one-unit increase in that feature multiply the odds?",
+   "expected": "e^0.7 = about 2.01, so the odds roughly double.",
+   "must": [
+    [
+     "2.01",
+     "2.0",
+     "about 2",
+     "double"
+    ]
+   ],
+   "pages": [
+    20,
+    21,
+    23
+   ],
+   "answer": "A one-unit increase in that feature multiplies the odds by about 2.\n\nWorking (calculated in Python with the book's formula):\nAdding 0.7 to the log-odds multiplies the odds by e^(0.7 × 1) = e^0.7 = 2.0138",
+   "sources": [
+    {
+     "section": "Exercises (Chapter 4)",
+     "page": 23,
+     "type": "text",
+     "label": ""
+    },
+    {
+     "section": "4.2 Training a Classifier",
+     "page": 21,
+     "type": "text",
+     "label": ""
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "odds_multiplier"
+   ],
+   "seconds": 2.629,
+   "tokens": {
+    "input": 6254,
+    "output": 43
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "4.2 Training a Classifier",
+     21,
+     0.773
+    ],
+    [
+     "S2",
+     "4.1 Logistic Regression",
+     20,
+     0.766
+    ],
+    [
+     "S3",
+     "Exercises (Chapter 4)",
+     23,
+     0.729
+    ],
+    [
+     "S4",
+     "3.1 The Linear Model",
+     15,
+     0.718
+    ],
+    [
+     "S5",
+     "4.1 Logistic Regression",
+     20,
+     0.707
+    ],
+    [
+     "S6",
+     "4.4 Generative and Discriminative Approaches",
+     23,
+     0.664
+    ],
+    [
+     "S7",
+     "4.1 Logistic Regression",
+     20,
+     0.663
+    ],
+    [
+     "S8",
+     "Figure 4.1.1",
+     21,
+     0.691
+    ]
+   ]
+  },
+  {
+   "id": "C7",
+   "category": "calculation",
+   "question": "What is the value of the sigmoid function at z = 2?",
+   "expected": "1 / (1 + e^-2) = about 0.881.",
+   "must": [
+    [
+     "0.88"
+    ]
+   ],
+   "pages": [
+    20,
+    21,
+    39
+   ],
+   "answer": "The value of the sigmoid function at $z = 2$ is 0.8808.\n\nWorking (calculated in Python with the book's formula):\nsigmoid(z) = 1 / (1 + e^(−z))  (Equation 4.1.1)\n= 1 / (1 + e^(−2)) = 1 / (1 + 0.1353) = 0.8808",
+   "sources": [
+    {
+     "section": "4.1 Logistic Regression",
+     "page": 20,
+     "type": "formula",
+     "label": "Equation (4.1.1)"
+    }
+   ],
+   "correct": true,
+   "reason": "ok",
+   "tools": [
+    "sigmoid"
+   ],
+   "seconds": 16.968,
+   "tokens": {
+    "input": 7782,
+    "output": 37
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Equation (4.1.1)",
+     20,
+     0.715
+    ],
+    [
+     "S2",
+     "Figure 8.2.1",
+     39,
+     0.677
+    ],
+    [
+     "S3",
+     "Figure 4.1.1",
+     21,
+     0.648
+    ],
+    [
+     "S4",
+     "8.2 Activation Functions",
+     39,
+     0.625
+    ],
+    [
+     "S5",
+     "Figure 2.2.1",
+     12,
+     0.619
+    ],
+    [
+     "S6",
+     "2.3 Optimisation",
+     12,
+     0.61
+    ],
+    [
+     "S7",
+     "Table 8.2.1",
+     40,
+     0.632
+    ],
+    [
+     "S8",
+     "Figure 2.3.1",
+     13,
+     0.642
+    ]
+   ]
+  },
+  {
+   "id": "N1",
+   "category": "not_in_book",
+   "question": "What is the capital of France?",
+   "expected": "I don't know (not in the book).",
+   "answer": "I don't know. The book does not cover this.",
+   "sources": [],
+   "correct": true,
+   "reason": "said I don't know",
+   "tools": [],
+   "seconds": 0.034,
+   "tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "model": "",
+   "retrieved": [
+    [
+     "S1",
+     "8.3 How Networks Learn",
+     40,
+     0.427
+    ],
+    [
+     "S2",
+     "Table 1.2.1",
+     6,
+     0.416
+    ],
+    [
+     "S3",
+     "3.1 The Linear Model",
+     15,
+     0.415
+    ],
+    [
+     "S4",
+     "8.2 Activation Functions",
+     39,
+     0.41
+    ],
+    [
+     "S5",
+     "9.1 Clustering",
+     43,
+     0.409
+    ],
+    [
+     "S6",
+     "8.5 Specialised Architectures",
+     41,
+     0.402
+    ],
+    [
+     "S7",
+     "Figure 8.1.1",
+     39,
+     0.399
+    ],
+    [
+     "S8",
+     "8.1 From Neurons to Networks",
+     38,
+     0.398
+    ]
+   ]
+  },
+  {
+   "id": "N2",
+   "category": "not_in_book",
+   "question": "Who invented the transformer architecture, and in which year?",
+   "expected": "I don't know: the book describes transformers but names no inventor or year.",
+   "answer": "I don't know, the book does not cover who invented the transformer architecture or in which year.",
+   "sources": [],
+   "correct": true,
+   "reason": "said I don't know",
+   "tools": [],
+   "seconds": 1.336,
+   "tokens": {
+    "input": 2884,
+    "output": 21
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "8.5 Specialised Architectures",
+     41,
+     0.637
+    ],
+    [
+     "S2",
+     "Exercises (Chapter 8)",
+     42,
+     0.457
+    ],
+    [
+     "S3",
+     "8.1 From Neurons to Networks",
+     38,
+     0.494
+    ],
+    [
+     "S4",
+     "8.5 Specialised Architectures",
+     41,
+     0.486
+    ],
+    [
+     "S5",
+     "4.2 Training a Classifier",
+     21,
+     0.292
+    ],
+    [
+     "S6",
+     "8.1 From Neurons to Networks",
+     38,
+     0.47
+    ],
+    [
+     "S7",
+     "3.2 Fitting by Least Squares",
+     16,
+     0.302
+    ],
+    [
+     "S8",
+     "8.5 Specialised Architectures",
+     41,
+     0.464
+    ]
+   ]
+  },
+  {
+   "id": "N3",
+   "category": "not_in_book",
+   "question": "How does XGBoost handle missing values internally?",
+   "expected": "I don't know: XGBoost is only named as an implementation of gradient boosting.",
+   "answer": "I don't know, the book does not cover how XGBoost handles missing values internally.",
+   "sources": [],
+   "correct": true,
+   "reason": "said I don't know",
+   "tools": [],
+   "seconds": 1.304,
+   "tokens": {
+    "input": 3341,
+    "output": 19
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "5.1 Splitting the Data",
+     24,
+     0.595
+    ],
+    [
+     "S2",
+     "Table 3.5.1",
+     18,
+     0.611
+    ],
+    [
+     "S3",
+     "Table 8.2.1",
+     40,
+     0.599
+    ],
+    [
+     "S4",
+     "3.5 Regularisation",
+     18,
+     0.58
+    ],
+    [
+     "S5",
+     "7.2 Ensemble Methods",
+     35,
+     0.568
+    ],
+    [
+     "S6",
+     "Figure 7.1.2",
+     34,
+     0.622
+    ],
+    [
+     "S7",
+     "Exercises (Chapter 6)",
+     32,
+     0.62
+    ],
+    [
+     "S8",
+     "A.2 Project Checklist",
+     47,
+     0.55
+    ]
+   ]
+  },
+  {
+   "id": "N4",
+   "category": "not_in_book",
+   "question": "What default learning rate does the book recommend for the Adam optimiser?",
+   "expected": "I don't know: Adam is described but no learning rate value is given.",
+   "answer": "I don't know; the book does not cover what specific default learning rate is recommended for the Adam optimiser.",
+   "sources": [],
+   "correct": true,
+   "reason": "said I don't know",
+   "tools": [],
+   "seconds": 1.194,
+   "tokens": {
+    "input": 3152,
+    "output": 30
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "2.3 Optimisation",
+     13,
+     0.677
+    ],
+    [
+     "S2",
+     "Table 2.3.1",
+     13,
+     0.662
+    ],
+    [
+     "S3",
+     "Figure 2.3.1",
+     13,
+     0.641
+    ],
+    [
+     "S4",
+     "2.3 Optimisation",
+     14,
+     0.624
+    ],
+    [
+     "S5",
+     "2.3 Optimisation",
+     13,
+     0.658
+    ],
+    [
+     "S6",
+     "Exercises (Chapter 2)",
+     14,
+     0.597
+    ],
+    [
+     "S7",
+     "2.3 Optimisation",
+     12,
+     0.598
+    ],
+    [
+     "S8",
+     "Equation (2.3.1)",
+     13,
+     0.563
+    ]
+   ]
+  },
+  {
+   "id": "N5",
+   "category": "not_in_book",
+   "question": "How many layers does ResNet-50 have?",
+   "expected": "I don't know: residual connections are covered, ResNet-50 is not.",
+   "answer": "I don't know the book does not cover it.",
+   "sources": [],
+   "correct": true,
+   "reason": "said I don't know",
+   "tools": [],
+   "seconds": 1.199,
+   "tokens": {
+    "input": 2927,
+    "output": 12
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "8.1 From Neurons to Networks",
+     38,
+     0.595
+    ],
+    [
+     "S2",
+     "8.5 Specialised Architectures",
+     41,
+     0.64
+    ],
+    [
+     "S3",
+     "8.4 Training Networks Well",
+     40,
+     0.592
+    ],
+    [
+     "S4",
+     "8.1 From Neurons to Networks",
+     38,
+     0.631
+    ],
+    [
+     "S5",
+     "8.4 Training Networks Well",
+     41,
+     0.651
+    ],
+    [
+     "S6",
+     "8 Neural Networks",
+     38,
+     0.574
+    ],
+    [
+     "S7",
+     "8.1 From Neurons to Networks",
+     38,
+     0.609
+    ],
+    [
+     "S8",
+     "Figure 8.1.1",
+     39,
+     0.648
+    ]
+   ]
+  },
+  {
+   "id": "N6",
+   "category": "not_in_book",
+   "question": "What is the BLEU score used for in machine translation?",
+   "expected": "I don't know (not in the book).",
+   "answer": "I don't know; the book does not cover what the BLEU score is used for.",
+   "sources": [],
+   "correct": true,
+   "reason": "said I don't know",
+   "tools": [],
+   "seconds": 1.197,
+   "tokens": {
+    "input": 3040,
+    "output": 20
+   },
+   "model": "gemini-3.5-flash-lite",
+   "retrieved": [
+    [
+     "S1",
+     "Preface",
+     2,
+     0.575
+    ],
+    [
+     "S2",
+     "Figure 1.5.1",
+     8,
+     0.564
+    ],
+    [
+     "S3",
+     "A.4 Further Reading",
+     48,
+     0.568
+    ],
+    [
+     "S4",
+     "1.5 The Machine Learning Workflow",
+     7,
+     0.562
+    ],
+    [
+     "S5",
+     "1 What Is Machine Learning?",
+     5,
+     0.549
+    ],
+    [
+     "S6",
+     "7.2 Ensemble Methods",
+     35,
+     0.533
+    ],
+    [
+     "S7",
+     "1.1 Defining Machine Learning",
+     5,
+     0.531
+    ],
+    [
+     "S8",
+     "4.3 More Than Two Classes",
+     21,
+     0.548
     ]
    ]
   }
